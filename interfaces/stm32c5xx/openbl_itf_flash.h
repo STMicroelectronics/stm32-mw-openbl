@@ -38,6 +38,7 @@ void OPENBL_FLASH_Unlock_OB(openbl_mem_t *p_mem);
 void OPENBL_FLASH_OB_Launch(openbl_mem_t *p_mem);
 uint8_t OPENBL_FLASH_Read(openbl_mem_t *p_mem, uint32_t address);
 void OPENBL_FLASH_Write(openbl_mem_t *p_mem, uint32_t address, uint8_t *p_data, uint32_t data_length);
+void OPENBL_FLASH_ProgramByType(openbl_mem_t *p_mem, uint32_t flash_address, uint8_t *p_data);
 openbl_status_t OPENBL_FLASH_MassOrBankErase(openbl_mem_t *p_mem, uint8_t *p_data, uint32_t data_length);
 openbl_status_t OPENBL_FLASH_Erase(openbl_mem_t *p_mem, uint8_t *p_data, uint32_t data_length);
 openbl_status_t OPENBL_FLASH_SetWriteProtection(openbl_mem_t *p_mem, openbl_state_t state, uint8_t *p_pages_list, \

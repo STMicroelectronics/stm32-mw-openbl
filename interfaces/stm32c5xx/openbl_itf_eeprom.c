@@ -29,7 +29,6 @@
 /* Private macro -------------------------------------------------------------*/
 /* Private variables ---------------------------------------------------------*/
 /* Private function prototypes -----------------------------------------------*/
-static void OPENBL_EEPROM_Program(openbl_mem_t *p_mem, uint32_t address, uint8_t *p_data, uint32_t size_byte);
 
 /* Exported variables --------------------------------------------------------*/
 /* Exported functions --------------------------------------------------------*/
@@ -83,6 +82,9 @@ void OPENBL_EEPROM_Write(openbl_mem_t *p_mem, uint32_t address, uint8_t *p_data,
     /* Clear all FLASH errors flags before starting write operation */
     LL_FLASH_ClearFlag((FLASH_TypeDef *)((uint32_t)HAL_FLASH), LL_FLASH_FLAG_ERRORS_ALL);
 
+    p_mem->mem_desc.program_data_size = OPENBL_EEPROM_DATA_SIZE;
+    p_mem->mem_desc.program_timeout = OPENBL_EEPROM_PROGRAM_TIMEOUT;
+
     /* Program half-word by half-word (2 bytes) */
     while (data_length > OPENBL_EEPROM_DATA_SIZE)
     {
@@ -91,7 +93,7 @@ void OPENBL_EEPROM_Write(openbl_mem_t *p_mem, uint32_t address, uint8_t *p_data,
         data[index] = *(p_data + index);
       }
 
-      OPENBL_EEPROM_Program(p_mem, address, (uint8_t *)data, OPENBL_EEPROM_DATA_SIZE);
+      OPENBL_FLASH_ProgramByType(p_mem, address, (uint8_t *)data);
 
       address     += OPENBL_EEPROM_DATA_SIZE;
       p_data      += OPENBL_EEPROM_DATA_SIZE;
@@ -116,7 +118,7 @@ void OPENBL_EEPROM_Write(openbl_mem_t *p_mem, uint32_t address, uint8_t *p_data,
       }
 
       /* FLASH word program */
-      OPENBL_EEPROM_Program(p_mem, address, (uint8_t *)data, OPENBL_EEPROM_DATA_SIZE);
+      OPENBL_FLASH_ProgramByType(p_mem, address, (uint8_t *)data);
     }
 
     /* Lock the Flash to disable the flash control register access */
@@ -124,27 +126,3 @@ void OPENBL_EEPROM_Write(openbl_mem_t *p_mem, uint32_t address, uint8_t *p_data,
   }
 }
 
-/* Private functions ---------------------------------------------------------*/
-
-/**
-  * @brief  Program EEPROM memory at specified address.
-  * @param  p_mem Pointer to the memory object.
-  * @param  address Specifies the address where data will be programmed.
-  * @param  p_data Pointer to the buffer of data to be programmed.
-  * @param  size_byte Size in bytes of the data to be programmed.
-  * @retval None.
-  */
-static void OPENBL_EEPROM_Program(openbl_mem_t *p_mem, uint32_t address, uint8_t *p_data, uint32_t size_byte)
-{
-  hal_flash_handle_t *hflash = (hal_flash_handle_t *)p_mem->hw_context.p_itf_hw_context;
-
-  /* Clear all FLASH errors flags before starting write operation */
-  LL_FLASH_ClearFlag((FLASH_TypeDef *)((uint32_t)HAL_FLASH), LL_FLASH_FLAG_ERRORS_ALL);
-
-  /* Write data in EEPROM without checking for errors */
-  (void) HAL_FLASH_EDATA_ProgramByAddr(hflash,
-                                       address,
-                                       (uint32_t *)p_data,
-                                       size_byte,
-                                       OPENBL_EEPROM_PROGRAM_TIMEOUT);
-}

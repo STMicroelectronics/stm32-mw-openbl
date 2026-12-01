@@ -1,6 +1,22 @@
 {{assign "OpenBLFilter" (JSONparse '{"cgroup": "STM32CubeMX2 Config", "csub": "OpenBootloader"}')~}}
 {{assign 'OpenBL_context' (@root.SWConfigurationAPI.getInstancesConfiguration @root.OpenBLFilter)~}}
 {{assign 'OpenBL_ctx' @root.OpenBL_context.[0].settings.parameters~}}
+{{assign 'OpenBL_has_interfaces' (or
+  (@root.EnvVarAPI.getVariableValue 'USART_Protocol_Class')
+  (@root.EnvVarAPI.getVariableValue 'I2C_Protocol_Class')
+  (@root.EnvVarAPI.getVariableValue 'SPI_Protocol_Class')
+  (@root.EnvVarAPI.getVariableValue 'USB_Protocol_Class')
+)~}}
+{{assign 'OpenBL_has_memories' (or
+  (@root.EnvVarAPI.getVariableValue 'Flash_Memory_Class')
+  (@root.EnvVarAPI.getVariableValue 'Ram_Memory_Class')
+  (@root.EnvVarAPI.getVariableValue 'OB_Memory_Class')
+  (@root.EnvVarAPI.getVariableValue 'ENGI_Memory_Class')
+  (@root.EnvVarAPI.getVariableValue 'Otp_Memory_Class')
+  (@root.EnvVarAPI.getVariableValue 'ICP_Memory_Class')
+  (@root.EnvVarAPI.getVariableValue 'RO_Memory_Class')
+  (@root.EnvVarAPI.getVariableValue 'EEPROM_Memory_Class')
+)~}}
 {{!
 /**
   ******************************************************************************
@@ -81,6 +97,7 @@
 {{/if}}
 
 /* Private typedef -----------------------------------------------------------*/
+{{#if @root.OpenBL_has_interfaces}}
 /* List of supported interfaces */
 typedef enum
 {
@@ -97,7 +114,9 @@ typedef enum
   USB_ITF,
   {{/if}}
 } openbl_itf_type_t;
+{{/if}}
 
+{{#if @root.OpenBL_has_memories}}
 /* List of supported memories */
 typedef enum
 {
@@ -129,6 +148,7 @@ typedef enum
   EEPROM_MEM
   {{/if}}
 } openbl_mem_type_t;
+{{/if}}
 
 /* Private define ------------------------------------------------------------*/
 /* Private macro -------------------------------------------------------------*/
@@ -158,7 +178,9 @@ uint8_t I2C_CmdOpcodesList[OPENBL_I2C_COMMANDS_MAX_NBR];
 uint8_t SPI_CmdOpcodesList[OPENBL_SPI_COMMANDS_MAX_NBR];
 {{/if}}
 
+{{#if (or @root.OpenBL_has_interfaces @root.OpenBL_has_memories)}}
 static openbl_mem_list_t mem_list;
+{{/if}}
 
 {{#if (@root.EnvVarAPI.getVariableValue 'USART_Protocol_Class')}}
 /* USART supported operations */
@@ -457,8 +479,10 @@ int32_t openbl_user_init(openbl_obj_t *p_openbl_obj)
   /* Register supported memories ---------------------------------------------*/
   /* -------------------------------------------------------------------------*/
 
+  {{#if (or @root.OpenBL_has_interfaces @root.OpenBL_has_memories)}}
   /* Initialize the number of supported memories */
   mem_list.memories_nbr = 0U;
+  {{/if}}
 
   /* Fill memories list */
   /* ================== */

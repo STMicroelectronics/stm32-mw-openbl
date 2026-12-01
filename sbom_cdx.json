@@ -1,10 +1,10 @@
 {
     "bomFormat": "CycloneDX",
     "specVersion": "1.5",
-    "serialNumber": "urn:uuid:aef17134-daa9-47ff-8f9c-12af1757164e",
+    "serialNumber": "urn:uuid:a5cf4dc7-5b4d-4bdb-9f18-644fdfe94e5d",
     "version": 1,
     "metadata": {
-        "timestamp": "2026-09-11T10:52:02Z",
+        "timestamp": "2026-10-29T12:08:33Z",
         "tools": [
             {
                 "vendor": "Black Duck",
@@ -24,9 +24,9 @@
         ],
         "component": {
             "type": "application",
-            "bom-ref": "004fd8d2-a47f-445d-b5bd-2ebbdda56797",
+            "bom-ref": "07ffef0e-5bff-4d99-b5a5-e0345147dfd2",
             "name": "Open_Bootloader",
-            "version": "7.1.0",
+            "version": "7.2.0",
             "licenses": [
                 {
                     "license": {
@@ -44,7 +44,7 @@
                 },
                 {
                     "name": "BlackDuck-ComponentVersion",
-                    "value": "004fd8d2-a47f-445d-b5bd-2ebbdda56797"
+                    "value": "07ffef0e-5bff-4d99-b5a5-e0345147dfd2"
                 }
             ]
         },
@@ -55,10 +55,10 @@
     "components": [
         {
             "type": "library",
-            "bom-ref": "004fd8d2-a47f-445d-b5bd-2ebbdda56797---0a1ab995-9354-4e43-9f71-d70a2a599d46",
+            "bom-ref": "07ffef0e-5bff-4d99-b5a5-e0345147dfd2---b8384b17-85ce-4fa9-a6f2-a7a63f3ab8a4",
             "author": "STMicroelectronics",
             "name": "Open_Bootloader",
-            "version": "7.1.0",
+            "version": "7.2.0",
             "licenses": [
                 {
                     "license": {
@@ -76,16 +76,16 @@
                 },
                 {
                     "name": "BlackDuck-ComponentVersion",
-                    "value": "0a1ab995-9354-4e43-9f71-d70a2a599d46"
+                    "value": "b8384b17-85ce-4fa9-a6f2-a7a63f3ab8a4"
                 }
             ]
         }
     ],
     "dependencies": [
         {
-            "ref": "004fd8d2-a47f-445d-b5bd-2ebbdda56797",
+            "ref": "07ffef0e-5bff-4d99-b5a5-e0345147dfd2",
             "dependsOn": [
-                "004fd8d2-a47f-445d-b5bd-2ebbdda56797---0a1ab995-9354-4e43-9f71-d70a2a599d46"
+                "07ffef0e-5bff-4d99-b5a5-e0345147dfd2---b8384b17-85ce-4fa9-a6f2-a7a63f3ab8a4"
             ]
         }
     ]

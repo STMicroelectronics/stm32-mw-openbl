@@ -58,6 +58,7 @@ static void OPENBL_FLASH_Program(openbl_mem_t *p_mem, uint32_t flash_address, ui
 static openbl_status_t OPENBL_FLASH_EnableWriteProtection(openbl_mem_t *p_mem, uint8_t *p_pages_list, uint32_t length);
 static openbl_status_t OPENBL_FLASH_DisableWriteProtection(openbl_mem_t *p_mem);
 static void OPENBL_FLASH_ProgramByWord(uint32_t address, uint8_t *p_data, uint32_t size_byte);
+static void OPENBL_FLASH_ProgramByHalfWord(uint32_t address, uint8_t *p_data, uint32_t size_byte);
 
 /* Exported variables --------------------------------------------------------*/
 /* Exported functions --------------------------------------------------------*/
@@ -400,6 +401,34 @@ openbl_status_t OPENBL_FLASH_Erase(openbl_mem_t *p_mem, uint8_t *p_data, uint32_
   return status;
 }
 
+void OPENBL_FLASH_ProgramByType(openbl_mem_t *p_mem, uint32_t flash_address, uint8_t *p_data)
+{
+  hal_status_t status;
+  hal_flash_handle_t *hflash = (hal_flash_handle_t *)p_mem->hw_context.p_itf_hw_context;
+
+  OPENBL_FLASH_ClearFlag(((FLASH_TypeDef *)((uint32_t)((hflash)->instance))), LL_FLASH_FLAG_ERRORS_ALL);
+
+  status = OPENBL_FLASH_IsReadyForOperation(hflash);
+
+  if (status == HAL_OK)
+  {
+    LL_FLASH_EnableProgramming(OPENBL_FLASH_GET_INSTANCE(hflash));
+
+    if (p_mem->mem_desc.type == OPENBL_FLASH_AREA)
+    {
+      OPENBL_FLASH_ProgramByWord(flash_address, p_data, p_mem->mem_desc.program_data_size);
+    }
+    else if ((p_mem->mem_desc.type == OPENBL_EEPROM_AREA) || (p_mem->mem_desc.type == OPENBL_OTP_AREA))
+    {
+      OPENBL_FLASH_ProgramByHalfWord(flash_address, p_data, p_mem->mem_desc.program_data_size);
+    }
+
+    (void) OPENBL_FLASH_WaitForEndOfOperation(p_mem, p_mem->mem_desc.program_timeout);
+
+    LL_FLASH_DisableProgramming(OPENBL_FLASH_GET_INSTANCE(hflash));
+  }
+}
+
 /* Private functions ---------------------------------------------------------*/
 
 /**
@@ -440,6 +469,27 @@ static void OPENBL_FLASH_Program(openbl_mem_t *p_mem, uint32_t flash_address, ui
   * @param  size_byte Size in bytes of the data to be programmed. Must be a multiple of the word size (4 bytes).
   * @retval None.
   */
+static void OPENBL_FLASH_ProgramByHalfWord(uint32_t address, uint8_t *p_data, uint32_t size_byte)
+{
+  uint32_t primask_bit;
+  uint32_t increment_index = size_byte / sizeof(uint16_t);
+  uint16_t *dest_addr      = (uint16_t *)address;
+  uint16_t *src_addr       = (uint16_t *)p_data;
+
+  primask_bit = __get_PRIMASK();
+  __disable_irq();
+
+  do
+  {
+    *dest_addr = *src_addr;
+    dest_addr++;
+    src_addr++;
+    increment_index--;
+  } while (increment_index != 0U);
+
+  __set_PRIMASK(primask_bit);
+}
+
 static void OPENBL_FLASH_ProgramByWord(uint32_t address, uint8_t *p_data, uint32_t size_byte)
 {
   uint32_t increment_index = size_byte / OPENBL_FLASH_WORD_SIZE_BYTE;

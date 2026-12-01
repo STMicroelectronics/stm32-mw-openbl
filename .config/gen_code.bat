@@ -1,11 +1,12 @@
 @echo off
+setlocal
 GOTO :END_COMMENT
 /**
   * @file Script called for the code generation
   * @license
   * @attention
   *
-  * Copyright (c) 2025-2026 STMicroelectronics.
+  * Copyright (c) 2026 STMicroelectronics.
   * All rights reserved.
   *
   * This software is licensed under terms that can be found in the LICENSE file
@@ -15,49 +16,56 @@ GOTO :END_COMMENT
   */
 :END_COMMENT
 
-REM Get the absolute path of the batch script
+:: ---------------------------------------------------------------------------
+:: Arguments
+::   %1  gpdscTemplateName  - GPDSC template file name (relative to this script)
+::   %2  generatorId        - Generator identifier
+::   %3  generatorInputFile - Path to the generator input file (may contain spaces)
+::   %4  dryRunFlag         - Optional: pass "--dry-run" to preview GPDSC without writing files
+:: ---------------------------------------------------------------------------
+
+:: Resolve the absolute path to the GPDSC template, relative to this script's location.
+:: %~dp0 expands to the drive + directory of the running script (always ends with \).
 set "script_path=%~dp0"
-echo "********************"
-echo script_path -- %script_path%
-echo "********************"
-REM Assign command line arguments to variables
 set "gpdsctemplateName=%1"
-echo "********************"
-echo script_path -- %gpdsctemplateName%
-echo "********************"
 set "generatorid=%2"
-echo "********************"
-echo generatorid -- %generatorid%
-echo "********************"
 set "generatorinputfile=%3"
-echo "********************"
-echo generatorinputfile -- %generatorinputfile%
-echo "********************"
 set "dryRunFlag=%4"
-echo "********************"
-echo dryRunFlag -- %dryRunFlag%
-echo "********************"
-REM Check if cube is installed
-where cube >nul 2>nul
-if %errorlevel% neq 0 (
-    echo [GEN-ERROR] cube wrapper not found: STOP
-    exit /b 1
-)
-REM Check if codegen is installed
-cube --list | findstr /i "codegen" >nul
-if %errorlevel% neq 0 (
-    echo [GEN-ERROR] codegen not found: STOP
-    exit /b 2
-)
-:: GPDSC Generation in stdout (if a generator is dry-run capable)
+set "template_path=%script_path%%gpdsctemplateName%"
+
+echo [INFO] Code generation script started.
+echo [INFO] Input file: "%generatorinputfile%"
+
+:: If dry-run is requested, run the :dryrun subroutine and exit.
 if "%dryRunFlag%"=="--dry-run" (
-echo [DRY-RUN] cube codegen generategpdsc --path %generatorinputfile% --generatorId "%generatorid%" --templatePath "%script_path%\%gpdsctemplateName%" --dry-run
-cube codegen generategpdsc --path %generatorinputfile% --generatorId "%generatorid%" --templatePath "%script_path%\%gpdsctemplateName%" --dry-run
-) else (
-:: Code Generation Step
-echo [STEP 1/2: CODE-GEN] cube codegen generatefromlockfile --path %generatorinputfile% --generatorId "%generatorid%"
-cube codegen generatefromlockfile --path %generatorinputfile% --generatorId "%generatorid%"
-:: GPDSC Generation Step
-echo [STEP 2/2: GPDSC-GEN] cube codegen generategpdsc --path %generatorinputfile% --generatorId "%generatorid%" --templatePath "%script_path%\%gpdsctemplateName%"
-cube codegen generategpdsc --path %generatorinputfile% --generatorId "%generatorid%" --templatePath "%script_path%\%gpdsctemplateName%"
+    echo [STEP DRY-RUN] Generating GPDSC to stdout only.
+    call :dryrun
+    goto :EOF
 )
+
+:: Try the unified path. If it succeeds, stop here.
+:: If it fails (including when generatecode is not supported by the installed MX2
+:: version), fall back to the legacy two-step flow.
+echo [STEP 1/3] Trying unified generatecode flow.
+cube codegen generatecode --generatorInput "%generatorinputfile%" --gpdscTemplatePath "%template_path%"
+if not errorlevel 1 (
+    echo [INFO] Unified generatecode flow succeeded.
+    exit /b 0
+)
+
+echo [WARN] Unified generatecode flow failed. Falling back to legacy flow.
+
+:: Legacy two-step fallback: generate from lock file first, then produce the GPDSC.
+echo [STEP 2/3] Running legacy generatefromlockfile.
+cube codegen generatefromlockfile --path "%generatorinputfile%" --generatorId "%generatorid%"
+if errorlevel 1 exit /b %errorlevel%
+
+echo [STEP 3/3] Running legacy generategpdsc.
+cube codegen generategpdsc --path "%generatorinputfile%" --generatorId "%generatorid%" --templatePath "%template_path%"
+exit /b %errorlevel%
+
+:: Dry-run subroutine: generates GPDSC output to stdout only, no files are written.
+:: Safe to place anywhere in the file — called via "call :dryrun", not "goto".
+:dryrun
+cube codegen generategpdsc --path "%generatorinputfile%" --generatorId "%generatorid%" --templatePath "%template_path%" --dry-run
+exit /b %errorlevel%

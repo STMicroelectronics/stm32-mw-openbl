@@ -16,35 +16,47 @@
   */
 END_COMMENT
 
+# ---------------------------------------------------------------------------
+# Arguments
+#   $1  gpdscTemplateName  - GPDSC template file name (relative to this script)
+#   $2  generatorId        - Generator identifier
+#   $3  generatorInputFile - Path to the generator input file (may contain spaces)
+#   $4  dryRunFlag         - Optional: pass "--dry-run" to preview GPDSC without writing files
+# ---------------------------------------------------------------------------
+
 # export DEBUG=1 in your local env to enable debug console print
 [ "$DEBUG" = "" ] || set -x
-# Variables Initialization: values passed as arguments to the script respect the same order of declaration in the PDSC generator <arguments> node
+
+# Resolve the absolute path to the GPDSC template, relative to this script's location.
 shell_script_abs_path=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
 gpdsctemplateName="$1"
 generatorid="$2"
 generatorinputfile="$3"
 dryRunFlag="$4"
-# Check cube is installed
-which cube &> /dev/null
-if [ $? -ne 0 ]; then
-    echo "[GEN-ERROR] cube wrapper not found: STOP"
-    exit 1
-fi
-# Check codegen is installed
-cube --list | grep codegen
-if [ $? -ne 0 ]; then
-    echo "[GEN-ERROR] codegen not found: STOP"
-    exit 2
-fi
+template_path="$shell_script_abs_path/$gpdsctemplateName"
+
+echo "[INFO] Code generation script started."
+echo "[INFO] Input file: $generatorinputfile"
+
 # GPDSC Generation in stdout (if a generator is dry-run capable)
 if [ "$dryRunFlag" = "--dry-run" ]; then
-echo "[STEP 1/1: dry-run]"
-cube codegen generategpdsc --path $generatorinputfile --generatorId "$generatorid" --templatePath "$shell_script_abs_path/$gpdsctemplateName" --dry-run
-else
-# Code Generation Step:
-echo "[STEP 1/2: CODE-GEN]"
-cube codegen generatefromlockfile --path $generatorinputfile --generatorId "$generatorid"
-# GPDSC Generation Step:
-echo "[STEP 2/2: GPDSC-GEN]"
-cube codegen generategpdsc --path $generatorinputfile --generatorId "$generatorid" --templatePath "$shell_script_abs_path/$gpdsctemplateName"
+  echo "[STEP DRY-RUN] Generating GPDSC to stdout only."
+    cube codegen generategpdsc --path "$generatorinputfile" --generatorId "$generatorid" --templatePath "$template_path" --dry-run
+    exit $?
 fi
+
+# Try the unified path. If it succeeds, stop here.
+# If it fails (including when generatecode is not supported by the installed MX2
+# version), fall back to the legacy two-step flow.
+echo "[STEP 1/3] Trying unified generatecode flow."
+if cube codegen generatecode --generatorInput "$generatorinputfile" --gpdscTemplatePath "$template_path"; then
+  echo "[INFO] Unified generatecode flow succeeded."
+    exit 0
+fi
+
+echo "[WARN] Unified generatecode flow failed. Falling back to legacy flow."
+echo "[STEP 2/3] Running legacy generatefromlockfile."
+cube codegen generatefromlockfile --path "$generatorinputfile" --generatorId "$generatorid" || exit $?
+echo "[STEP 3/3] Running legacy generategpdsc."
+cube codegen generategpdsc --path "$generatorinputfile" --generatorId "$generatorid" --templatePath "$template_path"
+exit $?

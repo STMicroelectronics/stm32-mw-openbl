@@ -12,11 +12,8 @@ Pack</title>
     div.columns{display: flex; gap: min(4vw, 1.5em);}
     div.column{flex: auto; overflow-x: auto;}
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-    /* The extra [class] is a hack that increases specificity enough to
-       override a similar rule in reveal.js */
-    ul.task-list[class]{list-style: none;}
+    ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
-      font-size: inherit;
       width: 0.8em;
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
@@ -24,6 +21,9 @@ Pack</title>
     .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="_htmresc/mini-st_2020.css" />
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
 </head>
 <body>
 <div class="row">
@@ -76,14 +76,16 @@ SPI protocol used in the STM32 Bootloader</li>
 <section id="update-history" class="col-sm-12 col-lg-8">
 <h1>Update history</h1>
 <div class="collapse">
-<input type="checkbox" id="collapse-section-7.1.0" checked aria-hidden="true">
-<label for="collapse-section-7.1.0" aria-hidden="true"><strong>7.1.0 /
-21-September-2026</strong></label>
+<input type="checkbox" id="collapse-section-7.2.0" checked aria-hidden="true">
+<label for="collapse-section-7.2.0" aria-hidden="true"><strong>7.2.0 /
+23-November-2026</strong></label>
 <div>
 <h2 id="main-changes">Main changes</h2>
 <p>Release of Open Bootloader SW Pack update:</p>
 <ul>
-<li>Add STM32G5, STM32H7P and STM32V8 series support.</li>
+<li>Support of additional STM32C5xx devices.</li>
+<li>Bug fixing.</li>
+<li>Miscellaneous updates to .config files.</li>
 </ul>
 <p><br />
 </p>
@@ -114,7 +116,7 @@ compilers</h2>
 ST-LINK</li>
 <li>MDK-ARM Keil uVision V5.42</li>
 <li>STM32CubeIDE for Visual Studio Code (GCC13 compiler)</li>
-<li>STM32CubeMX2 V1.1.1</li>
+<li>STM32CubeMX2 V1.2.0</li>
 </ul>
 <h2 id="supported-devices-and-boards">Supported devices and boards</h2>
 <ul>
@@ -129,7 +131,7 @@ ST-LINK</li>
 </ul>
 <h2 id="dependencies">Dependencies</h2>
 <ul>
-<li>STM32C5xx HAL Drivers V2.0.0</li>
+<li>STM32C5xx HAL Drivers V2.2.0</li>
 <li>STM32G5xx HAL Drivers V2.0.0</li>
 <li>STM32V8xx HAL Drivers V2.0.0</li>
 <li>STM32H7Pxx HAL Drivers V2.0.0</li>
@@ -138,13 +140,15 @@ ST-LINK</li>
 </div>
 </div>
 <div class="collapse">
-<input type="checkbox" id="collapse-section-7.0.0" aria-hidden="true">
-<label for="collapse-section-7.0.0" aria-hidden="true"><strong>7.0.0 /
-12-June-2026</strong></label>
+<input type="checkbox" id="collapse-section-7.1.0" aria-hidden="true">
+<label for="collapse-section-7.1.0" aria-hidden="true"><strong>7.1.0 /
+21-September-2026</strong></label>
 <div>
 <h2 id="main-changes-1">Main changes</h2>
-<p>First official release of <strong>Open Bootloader SW
-Pack</strong>.</p>
+<p>Release of Open Bootloader SW Pack update:</p>
+<ul>
+<li>Add STM32G5, STM32H7P and STM32V8 series support.</li>
+</ul>
 <p><br />
 </p>
 <h2 id="contents-1">Contents</h2>
@@ -174,18 +178,79 @@ and compilers</h2>
 ST-LINK</li>
 <li>MDK-ARM Keil uVision V5.42</li>
 <li>STM32CubeIDE for Visual Studio Code (GCC13 compiler)</li>
-<li>STM32CubeMX2 V1.0.1</li>
+<li>STM32CubeMX2 V1.1.1</li>
 </ul>
 <h2 id="supported-devices-and-boards-1">Supported devices and
 boards</h2>
 <ul>
 <li>STM32C5 series</li>
+<li>STM32G5 series</li>
+<li>STM32H7P series</li>
+<li>STM32V8 series</li>
 </ul>
 <h2 id="backward-compatibility-1">Backward compatibility</h2>
 <ul>
 <li>None</li>
 </ul>
 <h2 id="dependencies-1">Dependencies</h2>
+<ul>
+<li>STM32C5xx HAL Drivers V2.0.0</li>
+<li>STM32G5xx HAL Drivers V2.0.0</li>
+<li>STM32V8xx HAL Drivers V2.0.0</li>
+<li>STM32H7Pxx HAL Drivers V2.0.0</li>
+<li>USBX SW Pack V2.2.0</li>
+</ul>
+</div>
+</div>
+<div class="collapse">
+<input type="checkbox" id="collapse-section-7.0.0" aria-hidden="true">
+<label for="collapse-section-7.0.0" aria-hidden="true"><strong>7.0.0 /
+12-June-2026</strong></label>
+<div>
+<h2 id="main-changes-2">Main changes</h2>
+<p>First official release of <strong>Open Bootloader SW
+Pack</strong>.</p>
+<p><br />
+</p>
+<h2 id="contents-2">Contents</h2>
+<p><strong>OpenBootloader</strong> supports most STM32 System Bootloader
+commands, including:</p>
+<ul>
+<li>Get Version</li>
+<li>Get Device ID</li>
+<li>Get Available Command List</li>
+<li>Write Memory</li>
+<li>Read Memory</li>
+<li>Write Protection setting</li>
+<li>Read Protection setting</li>
+<li>Jump to Application</li>
+<li>Flash Erase</li>
+<li>Special Command</li>
+<li>Extended Special Command</li>
+</ul>
+<h2 id="known-limitations-2">Known limitations</h2>
+<ul>
+<li>None</li>
+</ul>
+<h2 id="development-toolchains-and-compilers-2">Development toolchains
+and compilers</h2>
+<ul>
+<li>IAR Embedded Workbench for ARM (EWARM) toolchain V9.60.3 +
+ST-LINK</li>
+<li>MDK-ARM Keil uVision V5.42</li>
+<li>STM32CubeIDE for Visual Studio Code (GCC13 compiler)</li>
+<li>STM32CubeMX2 V1.0.1</li>
+</ul>
+<h2 id="supported-devices-and-boards-2">Supported devices and
+boards</h2>
+<ul>
+<li>STM32C5 series</li>
+</ul>
+<h2 id="backward-compatibility-2">Backward compatibility</h2>
+<ul>
+<li>None</li>
+</ul>
+<h2 id="dependencies-2">Dependencies</h2>
 <ul>
 <li>STM32C5xx HAL Drivers V2.0.0</li>
 <li>USBX SW Pack V2.1.0</li>

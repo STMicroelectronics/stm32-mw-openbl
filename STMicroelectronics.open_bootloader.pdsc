@@ -7,7 +7,21 @@
       <stm32:pack type="MW" friendlyName="open_bootloader" shortDesc="OpenBootloader Middleware">
         <relocation-info parent="middleware" layer="" element=""/>
         <compatibility>
+          <release version="7.2.0">
+            <applicable-schema schemaType="sw-configuration" schemaVersion="3.8.0"/>
+            <applicable-api-group apiType="codegen-getters">
+              <applicable-api apiType="EnvVarAPI" apiVersion="1.0.0"/>
+              <applicable-api apiType="SWConfigurationAPI" apiVersion="1.11.0"/>
+            </applicable-api-group>
+          </release>
           <release version="7.1.0">
+            <applicable-schema schemaType="sw-configuration" schemaVersion="3.8.0"/>
+            <applicable-api-group apiType="codegen-getters">
+              <applicable-api apiType="EnvVarAPI" apiVersion="1.0.0"/>
+              <applicable-api apiType="SWConfigurationAPI" apiVersion="1.0.0"/>
+            </applicable-api-group>
+          </release>
+          <release version="7.0.0">
             <applicable-schema schemaType="sw-configuration" schemaVersion="3.8.0"/>
             <applicable-api-group apiType="codegen-getters">
               <applicable-api apiType="EnvVarAPI" apiVersion="1.0.0"/>
@@ -27,6 +41,13 @@
   <repository type="git"/>
   <license>LICENSE.md</license>
   <releases>
+    <release date="2026-10-23" version="7.2.0">
+         OpenBootloader pack version 7.2.0
+         ## Main changes
+         * Support of additional STM32C5xx devices.
+         * Bug fixing.
+         * Miscellaneous updates to .config files.
+    </release>
     <release date="2026-09-04" version="7.1.0">
          OpenBootloader pack version based on the 7.1.0 Release
          ## Main changes
@@ -60,7 +81,7 @@
     </condition>
     <condition id="OpenBL_G5">
       <description>Open Bootloader ready to use files on STM32G5</description>
-      <require Dvendor="STMicroelectronics:13" Dname="STM32G5*"/>
+      <require Dvendor="STMicroelectronics:13" Dname="STM32G5[3456]*"/>
     </condition>
     <condition id="OpenBL_V8">
       <description>Open Bootloader ready to use files on STM32V8</description>
@@ -165,7 +186,7 @@
         <file category="include" name="modules/mem/"/>
       </files>
     </component>
-    <component Cclass="BOOTLOADER" Cgroup="OpenBootloader Interface" Csub="Interface" Cversion="7.1.0">
+    <component Cclass="BOOTLOADER" Cgroup="OpenBootloader Interface" Csub="Interface" Cversion="7.2.0">
       <description>OpenBootloader Interface</description>
       <files>
         <!-- OpenBootloader interface source/header files -->
@@ -186,7 +207,7 @@
         <file category="include" name="interfaces/stm32h7pxx/" condition="OpenBL_H7P"/>
       </files>
     </component>
-    <component Cclass="BOOTLOADER" Cgroup="OpenBootloader USART Module" Csub="USART_Module" Cversion="7.1.0" condition="Use USART">
+    <component Cclass="BOOTLOADER" Cgroup="OpenBootloader USART Module" Csub="USART_Module" Cversion="7.2.0" condition="Use USART">
       <description>OpenBootloader USART Module</description>
       <files>
         <!-- OpenBootloader usart module source/header files -->
@@ -206,7 +227,7 @@
         <file category="source" name="interfaces/stm32h7pxx/openbl_usart.h" condition="OpenBL_H7P"/>
       </files>
     </component>
-    <component Cclass="BOOTLOADER" Cgroup="OpenBootloader I2C Module" Csub="I2C_Module" Cversion="7.1.0" condition="Use I2C">
+    <component Cclass="BOOTLOADER" Cgroup="OpenBootloader I2C Module" Csub="I2C_Module" Cversion="7.2.0" condition="Use I2C">
       <description>OpenBootloader I2C Module</description>
       <files>
         <!-- OpenBootloader i2c module source files -->
@@ -226,7 +247,7 @@
         <file category="source" name="interfaces/stm32h7pxx/openbl_i2c.h" condition="OpenBL_H7P"/>
       </files>
     </component>
-    <component Cclass="BOOTLOADER" Cgroup="OpenBootloader SPI Module" Csub="SPI_Module" Cversion="7.1.0" condition="Use SPI">
+    <component Cclass="BOOTLOADER" Cgroup="OpenBootloader SPI Module" Csub="SPI_Module" Cversion="7.2.0" condition="Use SPI">
       <description>OpenBootloader SPI Module</description>
       <files>
         <!-- OpenBootloader spi module source files -->
@@ -246,7 +267,7 @@
         <file category="source" name="interfaces/stm32h7pxx/openbl_spi.h" condition="OpenBL_H7P"/>
       </files>
     </component>
-    <component Cclass="BOOTLOADER" Cgroup="OpenBootloader USB Module" Csub="USB_Module" Cversion="7.1.0" condition="Use USB">
+    <component Cclass="BOOTLOADER" Cgroup="OpenBootloader USB Module" Csub="USB_Module" Cversion="7.2.0" condition="Use USB">
       <description>OpenBootloader USB Module</description>
       <files>
         <!-- OpenBootloader usb module source files -->
@@ -278,7 +299,7 @@
         <file category="source" name="interfaces/stm32h7pxx/openbl_usb_dfu_descriptors.h" condition="OpenBL_H7P"/>
       </files>
     </component>
-    <component Cclass="BOOTLOADER" Cgroup="OpenBootloader Flash Module" Csub="Flash_Module" Cversion="7.1.0" condition="Use FLASH">
+    <component Cclass="BOOTLOADER" Cgroup="OpenBootloader Flash Module" Csub="Flash_Module" Cversion="7.2.0" condition="Use FLASH">
       <description>OpenBootloader Flash Module</description>
       <files>
         <!-- OpenBootloader can module source/header files -->
@@ -293,7 +314,7 @@
         <file category="source" name="interfaces/stm32h7pxx/openbl_itf_flash.h" condition="OpenBL_H7P"/>
       </files>
     </component>
-    <component Cclass="BOOTLOADER" Cgroup="OpenBootloader Ram Module" Csub="Ram_Module" Cversion="7.1.0" condition="Use RAM">
+    <component Cclass="BOOTLOADER" Cgroup="OpenBootloader Ram Module" Csub="Ram_Module" Cversion="7.2.0" condition="Use RAM">
       <description>OpenBootloader RAM Module</description>
       <files>
         <!-- OpenBootloader can module source/header files -->
@@ -307,7 +328,7 @@
         <file category="source" name="interfaces/stm32h7pxx/openbl_itf_ram.h" condition="OpenBL_H7P"/>
       </files>
     </component>
-    <component Cclass="BOOTLOADER" Cgroup="OpenBootloader OB Module" Csub="OB_Module" Cversion="7.1.0" condition="Use OB">
+    <component Cclass="BOOTLOADER" Cgroup="OpenBootloader OB Module" Csub="OB_Module" Cversion="7.2.0" condition="Use OB">
       <description>OpenBootloader Option Bytes Module</description>
       <files>
         <!-- OpenBootloader can module source/header files -->
@@ -321,7 +342,7 @@
         <file category="source" name="interfaces/stm32h7pxx/openbl_itf_optionbytes.h" condition="OpenBL_H7P"/>
       </files>
     </component>
-    <component Cclass="BOOTLOADER" Cgroup="OpenBootloader OTP Module" Csub="OTP_Module" Cversion="7.1.0" condition="Use OTP">
+    <component Cclass="BOOTLOADER" Cgroup="OpenBootloader OTP Module" Csub="OTP_Module" Cversion="7.2.0" condition="Use OTP">
       <description>OpenBootloader OTP Module</description>
       <files>
         <!-- OpenBootloader can module source/header files -->
@@ -335,7 +356,7 @@
         <file category="source" name="interfaces/stm32h7pxx/openbl_itf_otp.h" condition="OpenBL_H7P"/>
       </files>
     </component>
-    <component Cclass="BOOTLOADER" Cgroup="OpenBootloader EEPROM Module" Csub="EEPROM_Module" Cversion="7.1.0" condition="Use EEPROM">
+    <component Cclass="BOOTLOADER" Cgroup="OpenBootloader EEPROM Module" Csub="EEPROM_Module" Cversion="7.2.0" condition="Use EEPROM">
       <description>OpenBootloader EEPROM Module</description>
       <files>
         <!-- OpenBootloader can module source/header files -->
@@ -347,7 +368,7 @@
         <file category="source" name="interfaces/stm32v8xx/openbl_itf_eeprom.h" condition="OpenBL_V8"/>
       </files>
     </component>
-    <component Cclass="BOOTLOADER" Cgroup="OpenBootloader ENGI Bytes Module" Csub="ENGI_Module" Cversion="7.1.0" condition="Use ENGI">
+    <component Cclass="BOOTLOADER" Cgroup="OpenBootloader ENGI Bytes Module" Csub="ENGI_Module" Cversion="7.2.0" condition="Use ENGI">
       <description>OpenBootloader ENGI Module</description>
       <files>
         <!-- OpenBootloader can module source/header files -->
@@ -361,7 +382,7 @@
         <file category="source" name="interfaces/stm32h7pxx/openbl_itf_engibytes.h" condition="OpenBL_H7P"/>
       </files>
     </component>
-    <component Cclass="BOOTLOADER" Cgroup="OpenBootloader RO Bytes Module" Csub="RO_Module" Cversion="7.1.0" condition="Use RO">
+    <component Cclass="BOOTLOADER" Cgroup="OpenBootloader RO Bytes Module" Csub="RO_Module" Cversion="7.2.0" condition="Use RO">
       <description>OpenBootloader ReadOnly bytes Module</description>
       <files>
         <!-- OpenBootloader can module source/header files -->
@@ -375,7 +396,7 @@
         <file category="source" name="interfaces/stm32h7pxx/openbl_itf_read_only.h" condition="OpenBL_H7P"/>
       </files>
     </component>
-    <component Cclass="BOOTLOADER" Cgroup="OpenBootloader ICP Module" Csub="ICP_Module" Cversion="7.1.0" condition="Use ICP">
+    <component Cclass="BOOTLOADER" Cgroup="OpenBootloader ICP Module" Csub="ICP_Module" Cversion="7.2.0" condition="Use ICP">
       <description>OpenBootloader System Memory Module</description>
       <files>
         <!-- OpenBootloader can module source/header files -->
@@ -389,7 +410,7 @@
         <file category="source" name="interfaces/stm32h7pxx/openbl_itf_systemmemory.h" condition="OpenBL_H7P"/>
       </files>
     </component>
-    <component Cclass="BOOTLOADER" Cgroup="OpenBootloader IWDG Module" Csub="IWDG_Module" Cversion="7.1.0" condition="Use IWDG">
+    <component Cclass="BOOTLOADER" Cgroup="OpenBootloader IWDG Module" Csub="IWDG_Module" Cversion="7.2.0" condition="Use IWDG">
       <description>OpenBootloader IWDG Module</description>
       <files>
         <!-- OpenBootloader can module source/header files -->
@@ -400,7 +421,7 @@
     <!--</components> -->
     <!-- END: STMicroelectronics MW OPENBOOTLOADER -->
     <!-- START: STMicroelectronics MW OPENBOOTLOADER CODE GEN -->
-    <component generator="openbootloader_mx2codegen" Cclass="BOOTLOADER" Cgroup="STM32CubeMX2 Config" Csub="OpenBootloader" Cversion="7.1.0" condition="Use full features">
+    <component generator="openbootloader_mx2codegen" Cclass="BOOTLOADER" Cgroup="STM32CubeMX2 Config" Csub="OpenBootloader" Cversion="7.2.0" condition="Use full features">
       <description>STMicroelectronics: STM32Cube Configuration Code Generation for OpenBootloader</description>
       <environments>
         <environment name="STM32Cube">

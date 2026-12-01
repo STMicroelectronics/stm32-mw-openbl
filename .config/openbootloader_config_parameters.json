@@ -25,8 +25,13 @@
               "actions": [
                 {
                   "type": "warning",
-                  "condition": "$get('envVar.value', 'HAL_ICACHE_CORE_ENABLED') == true",
+                  "condition": "$get('envVar.value', 'HAL_ICACHE_CORE_ENABLED') == true || $get('sw-config.peripheral-parameter-value', 'SCB', 'basic/icache_enable') === true",
                   "message": "Open Bootloader accesses multiple memory areas. To be able to perform successful read/write/erase operations the cache must be disabled."
+                },
+                {
+                  "type": "disable",
+                  "condition": "true",
+                  "message": "Open Bootloader version is fixed and cannot be modified."
                 }
               ]
             }
@@ -43,6 +48,13 @@
                 {
                   "title": "Default",
                   "const": "DEFAULT"
+                }
+              ],
+              "actions": [
+                {
+                  "type": "disable",
+                  "condition": "true",
+                  "message": "Only the Default profile is available."
                 }
               ],
               "default": "DEFAULT"

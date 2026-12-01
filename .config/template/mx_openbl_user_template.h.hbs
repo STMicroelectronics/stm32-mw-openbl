@@ -39,7 +39,9 @@ extern "C" {
 
 {{#if (@root.EnvVarAPI.getVariableValue 'HAL_IWDG_PROJECT_USE_HAL')}}
 {{#with interfaces.hw_interface}}
+{{#if select_iwdg_instance.selection}}
 #include "mx_{{lowercase select_iwdg_instance.selection}}.h"
+{{/if}}
 {{/with~}} {{!-- interfaces.hw_interface --}}
 {{/if}}
 {{#if (@root.EnvVarAPI.getVariableValue 'USART_Protocol_Class')}}

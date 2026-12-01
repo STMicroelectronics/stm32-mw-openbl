@@ -44,6 +44,16 @@ extern "C" {
 #define OPENBL_DEVICE_ID_LSB              0x5AU                       /* LSB byte of device ID */
 #endif /* End of STM32C591xx || STM32C593xx || STM32C5A3xx */
 
+#if (defined (STM32C5J1xx) || defined (STM32C5K1xx))
+#define OPENBL_DEVICE_ID_MSB              0x04U                       /* MSB byte of device ID */
+#define OPENBL_DEVICE_ID_LSB              0x5CU                       /* LSB byte of device ID */
+#endif /* End of STM32C5J1xx || STM32C5K1xx */
+
+#if (defined (STM32C5P1xx) || defined (STM32C5Q1xx))
+#define OPENBL_DEVICE_ID_MSB              0x04U                       /* MSB byte of device ID */
+#define OPENBL_DEVICE_ID_LSB              0x5EU                       /* LSB byte of device ID */
+#endif /* End of STM32C5P1xx || STM32C5Q1xx */
+
 /* -------------------------- Definitions for Memories ---------------------- */
 #define OPENBL_FLASH_MEM_SIZE             FLASH_SIZE                  /* Size of user Flash in bytes */
 #define OPENBL_FLASH_START_ADDRESS        FLASH_BASE
@@ -166,6 +176,78 @@ extern "C" {
 #define OPENBL_EEPROM_START_ADDRESS       0x09000000U
 #define OPENBL_EEPROM_END_ADDRESS         (OPENBL_EEPROM_START_ADDRESS + OPENBL_EEPROM_SIZE)
 #endif /* End of STM32C591xx || STM32C593xx || STM32C5A3xx */
+
+#if (defined (STM32C5P1xx) || defined (STM32C5Q1xx))
+#define OPENBL_RAM_SIZE                   (SRAM1_SIZE + SRAM2_SIZE)
+#define OPENBL_RAM_START_ADDRESS          SRAM1_BASE
+#define OPENBL_RAM_END_ADDRESS            (OPENBL_RAM_START_ADDRESS + OPENBL_RAM_SIZE)
+
+#define OPENBL_OB_START_ADDRESS           0x40022050U
+
+#define OPENBL_OB1_SIZE                   120U
+#define OPENBL_OB1_START_ADDRESS          OPENBL_OB_START_ADDRESS
+#define OPENBL_OB1_END_ADDRESS            (OPENBL_OB1_START_ADDRESS + OPENBL_OB1_SIZE)
+
+#define OPENBL_OB2_SIZE                   8U
+#define OPENBL_OB2_START_ADDRESS          (OPENBL_OB_START_ADDRESS + 0x70U)
+#define OPENBL_OB2_END_ADDRESS            (OPENBL_OB2_START_ADDRESS + OPENBL_OB2_SIZE)
+
+#define OPENBL_OB3_SIZE                   48U
+#define OPENBL_OB3_START_ADDRESS          (OPENBL_OB_START_ADDRESS + 0x80U)
+#define OPENBL_OB3_END_ADDRESS            (OPENBL_OB3_START_ADDRESS + OPENBL_OB3_SIZE)
+
+#define OPENBL_OB4_SIZE                   24U
+#define OPENBL_OB4_START_ADDRESS          (OPENBL_OB_START_ADDRESS + 0x198U)
+#define OPENBL_OB4_END_ADDRESS            (OPENBL_OB4_START_ADDRESS + OPENBL_OB4_SIZE)
+
+#define OPENBL_RO_SIZE                    1536U
+#define OPENBL_RO_START_ADDRESS           UID_BASE
+#define OPENBL_RO_END_ADDRESS             (OPENBL_RO_START_ADDRESS + OPENBL_RO_SIZE)
+
+#define OPENBL_EB_SIZE                    (1U * 1024U)
+#define OPENBL_EB_START_ADDRESS           0x40022400U
+#define OPENBL_EB_END_ADDRESS             (OPENBL_EB_START_ADDRESS + OPENBL_EB_SIZE)
+
+#define OPENBL_EEPROM_SIZE                (48U * 1024U)
+#define OPENBL_EEPROM_START_ADDRESS       0x09000000U
+#define OPENBL_EEPROM_END_ADDRESS         (OPENBL_EEPROM_START_ADDRESS + OPENBL_EEPROM_SIZE)
+#endif /* End of STM32C5P1xx || STM32C5Q1xx */
+
+#if (defined (STM32C5J1xx) || defined (STM32C5K1xx))
+#define OPENBL_RAM_SIZE                   (SRAM1_SIZE + SRAM2_SIZE)
+#define OPENBL_RAM_START_ADDRESS          SRAM1_BASE
+#define OPENBL_RAM_END_ADDRESS            (OPENBL_RAM_START_ADDRESS + OPENBL_RAM_SIZE)
+
+#define OPENBL_OB_START_ADDRESS           0x40022050U
+
+#define OPENBL_OB1_SIZE                   120U
+#define OPENBL_OB1_START_ADDRESS          OPENBL_OB_START_ADDRESS
+#define OPENBL_OB1_END_ADDRESS            (OPENBL_OB1_START_ADDRESS + OPENBL_OB1_SIZE)
+
+#define OPENBL_OB2_SIZE                   24U
+#define OPENBL_OB2_START_ADDRESS          (OPENBL_OB_START_ADDRESS + 0x98U)
+#define OPENBL_OB2_END_ADDRESS            (OPENBL_OB2_START_ADDRESS + OPENBL_OB2_SIZE)
+
+#define OPENBL_OB3_SIZE                   24U
+#define OPENBL_OB3_START_ADDRESS          (OPENBL_OB_START_ADDRESS + 0x198U)
+#define OPENBL_OB3_END_ADDRESS            (OPENBL_OB3_START_ADDRESS + OPENBL_OB3_SIZE)
+
+#define OPENBL_OB4_SIZE                   36U
+#define OPENBL_OB4_START_ADDRESS          (OPENBL_OB_START_ADDRESS + 0x54U)
+#define OPENBL_OB4_END_ADDRESS            (OPENBL_OB4_START_ADDRESS + OPENBL_OB4_SIZE)
+
+#define OPENBL_RO_SIZE                    1536U
+#define OPENBL_RO_START_ADDRESS           UID_BASE
+#define OPENBL_RO_END_ADDRESS             (OPENBL_RO_START_ADDRESS + OPENBL_RO_SIZE)
+
+#define OPENBL_EB_SIZE                    (1U * 1024U)
+#define OPENBL_EB_START_ADDRESS           0x40022400U
+#define OPENBL_EB_END_ADDRESS             (OPENBL_EB_START_ADDRESS + OPENBL_EB_SIZE)
+
+#define OPENBL_EEPROM_SIZE                (48U * 1024U)
+#define OPENBL_EEPROM_START_ADDRESS       0x09000000U
+#define OPENBL_EEPROM_END_ADDRESS         (OPENBL_EEPROM_START_ADDRESS + OPENBL_EEPROM_SIZE)
+#endif /* End of STM32C5J1xx || STM32C5K1xx */
 
 /* Exported macro ------------------------------------------------------------*/
 /* Exported functions --------------------------------------------------------*/

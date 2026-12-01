@@ -91,7 +91,6 @@ EXCEPT AS EXPRESSLY PERMITTED HEREUNDER, NO LICENSE OR OTHER RIGHTS,
 WHETHER EXPRESS OR IMPLIED, ARE GRANTED UNDER ANY PATENT OR OTHER INTELLECTUAL
 PROPERTY RIGHTS OF STMICROELECTRONICS OR ANY THIRD PARTY.
 
-
 <!-- End of License terms -->
 
 <BR>
@@ -103,8 +102,6 @@ Copyrights statements for [Open_Bootloader]
 	Copyright (c) 2019-2026 STMicroelectronics.
 
 	Copyright (c) 2024-2026 STMicroelectronics.
-
-	Copyright (c) 2025-2026 STMicroelectronics.
 
 	Copyright (c) 2026 STMicroelectronics.
 

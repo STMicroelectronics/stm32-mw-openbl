@@ -26,6 +26,66 @@ Since Open Bootloader supports exactly the same protocol interfaces as the STM32
 
 # Update history
 
+<label for="collapse-section-7.2.0" aria-hidden="true">__7.2.0 / 23-November-2026__</label>
+<div>
+
+## Main changes
+
+Release of Open Bootloader SW Pack update:
+
+- Support of additional STM32C5xx devices.
+- Bug fixing.
+- Miscellaneous updates to .config files.
+
+
+## Contents
+
+**OpenBootloader** supports most STM32 System Bootloader commands, including:
+
+- Get Version
+- Get Device ID
+- Get Available Command List
+- Write Memory
+- Read Memory
+- Write Protection setting
+- Read Protection setting
+- Jump to Application
+- Flash Erase
+- Special Command
+- Extended Special Command
+
+## Known limitations
+
+- None
+
+## Development toolchains and compilers
+
+- IAR Embedded Workbench for ARM (EWARM) toolchain V9.60.3 + ST-LINK
+- MDK-ARM Keil uVision V5.42
+- STM32CubeIDE for Visual Studio Code (GCC13 compiler)
+- STM32CubeMX2 V1.2.0
+
+## Supported devices and boards
+
+- STM32C5 series
+- STM32G5 series
+- STM32H7P series
+- STM32V8 series
+
+## Backward compatibility
+
+- None
+
+## Dependencies
+
+- STM32C5xx HAL Drivers V2.2.0
+- STM32G5xx HAL Drivers V2.0.0
+- STM32V8xx HAL Drivers V2.0.0
+- STM32H7Pxx HAL Drivers V2.0.0
+- USBX SW Pack V2.2.0
+
+</div>
+
 <label for="collapse-section-7.1.0" aria-hidden="true">__7.1.0 / 21-September-2026__</label>
 <div>
 
